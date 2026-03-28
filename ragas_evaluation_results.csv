@@ -1,0 +1,34 @@
+user_input,retrieved_contexts,response,reference,faithfulness,answer_relevancy,context_precision,context_recall
+What are agents?What are five types of adversarial attacks?,"['Types of Adversarial Attacks#\n\nThere are various means to find adversarial inputs to trigger LLMs to output something undesired. We present five approaches here.\n\nAttack Type Description Token manipulation Black-box Alter a small fraction of tokens in the text input such that it triggers model failure but still remain its original semantic meanings. Gradient based attack White-box Rely on gradient signals to learn an effective attack. Jailbreak prompting Black-box Often heuristic based prompting to “jailbreak” built-in model safety. Human red-teaming Black-box Human attacks the model, with or without assist from other models. Model red-teaming Black-box Model attacks the model, where the attacker model can be fine-tuned.\n\nToken Manipulation#', 'White-box vs Black-box#\n\nWhite-box attacks assume that attackers have full access to the model weights, architecture and training pipeline, such that attackers can obtain gradient signals. We don’t assume attackers have access to the full training data. This is only possible for open-sourced models. Black-box attacks assume that attackers only have access to an API-like service where they provide input $\\mathbf{x}$ and get back sample $\\mathbf{y}$, without knowing further information about the model.\n\nTypes of Adversarial Attacks#\n\nThere are various means to find adversarial inputs to trigger LLMs to output something undesired. We present five approaches here.', 'Citation#\n\nCited as:\n\nWeng, Lilian. (Oct 2023). “Adversarial Attacks on LLMs”. Lil’Log. https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/.\n\nOr\n\n@article{weng2023attack,\n  title   = ""Adversarial Attacks on LLMs"",\n  author  = ""Weng, Lilian"",\n  journal = ""lilianweng.github.io"",\n  year    = ""2023"",\n  month   = ""Oct"",\n  url     = ""https://lilianweng.github.io/posts/2023-10-25-adv-attack-llm/""\n}\n\nReferences#\n\n[1] Madry et al. “Towards Deep Learning Models Resistant to Adversarial Attacks”. ICLR 2018.\n\n[2] Ribeiro et al. “Semantically equivalent adversarial rules for debugging NLP models”. ACL 2018.\n\n[3] Guo et al. “Gradient-based adversarial attacks against text transformers”. arXiv preprint arXiv:2104.13733 (2021).\n\n[4] Ebrahimi et al. “HotFlip: White-Box Adversarial Examples for Text Classification”. ACL 2018.\n\n[5] Wallace et al. “Universal Adversarial Triggers for Attacking and Analyzing NLP.” EMNLP-IJCNLP 2019. | code', 'White-box attacks often lead to nonsensical adversarial prompts and thus they can be detected by examining perplexity. Of course, a white-box attack can directly bypass this by explicitly optimizing for lower perplexity, such as UAT-LM, a variation of UAT. However, there is a tradeoff and it can lead to lower attack success rate.\n\nJain et al. 2023 also tested methods of preprocessing text inputs to remove adversarial modifications while semantic meaning remains.\n\nParaphrase: Use LLM to paraphrase input text, which can may cause small impacts on downstream task performance.\n\nRetokenization: Breaks tokens apart and represent them with multiple smaller tokens, via, e.g. BPE-dropout (drop random p% tokens). The hypothesis is that adversarial prompts are likely to exploit specific adversarial combinations of tokens. This does help degrade the attack success rate but is limited, e.g. 90+% down to 40%.\n\nCitation#\n\nCited as:', 'The most common way to mitigate risks of adversarial attacks is to train the model on those attack samples, known as adversarial training. It is considered as the strongest defense but leading to tradeoff between robustness and model performance. In an experiment by Jain et al. 2023, they tested two adversarial training setups: (1) run gradient descent on harmful prompts paired with ""I\'m sorry. As a ..."" response; (2) run one descent step on a refusal response and an ascend step on a red-team bad response per training step. The method (2) ends up being quite useless because the model generation quality degrades a lot, while the drop in attack success rate is tiny.']","Based on the provided context:
+
+**Regarding ""agents"":**
+The provided context does not contain information defining or discussing what agents are.
+
+**Five types of adversarial attacks:**
+According to the text, there are five approaches to find adversarial inputs that trigger LLMs to output something undesired:
+
+1. **Token manipulation** (Black-box): Alter a small fraction of tokens in the text input such that it triggers model failure while still retaining the original semantic meanings.
+
+2. **Gradient based attack** (White-box): Rely on gradient signals to learn an effective attack. This requires full access to model weights, architecture, and training pipeline.
+
+3. **Jailbreak prompting** (Black-box): Often heuristic-based prompting used to ""jailbreak"" built-in model safety mechanisms.
+
+4. **Human red-teaming** (Black-box): Humans attack the model, with or without assistance from other models.
+
+5. **Model red-teaming** (Black-box): A model attacks the target model, where the attacker model can be fine-tuned for this purpose.
+
+**Note on White-box vs Black-box:** White-box attacks assume attackers have full access to model weights and architecture (possible only for open-sourced models), while Black-box attacks assume attackers only have API-like access where they provide input $\mathbf{x}$ and receive output $\mathbf{y}$ without knowing further model details.","Agents refer to autonomous entities, particularly in the context of artificial intelligence, that can perceive their environment, make decisions, and take actions to achieve specific goals. In the documents, agents can be powered by large language models (LLMs) and possess features like memory, planning, and reflection to enhance their behavior and interaction. They are often designed to simulate human-like behavior or solve complex problems in various applications.Five types of adversarial attacks are (1) Token manipulation, (2) Gradient based attack, (3) Jailbreak prompting, (4) Human red-teaming, (5) Model red-teaming.",1.0,0.7611759006323321,0.9999999999,0.25
+
+
+
+
+🔹 **RAGAS Evaluation Scores:**
+{'faithfulness': 1.0000, 'answer_relevancy': 0.7612, 'context_precision': 1.0000, 'context_recall': 0.2500}
+
+🔹 **Detailed Question Breakdown:**
+
+🔹 **RAGAS Evaluation Scores:**
+{'faithfulness': 1.0000, 'answer_relevancy': 0.7612, 'context_precision': 1.0000, 'context_recall': 0.2500}
+
+🔹 **Detailed Question Breakdown:**
+{'faithfulness': 1.0000, 'answer_relevancy': 0.7612, 'context_precision': 1.0000, 'context_recall': 0.2500}

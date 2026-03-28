@@ -1,0 +1,11 @@
+langchain
+ragas
+langchain-core
+langchain-community
+langchain-ollama
+langchain-chroma
+datasets
+langchain-text-splitters
+langgraph
+unstructured
+pandas
